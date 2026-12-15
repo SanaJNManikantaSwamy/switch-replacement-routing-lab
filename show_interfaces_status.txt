@@ -1,0 +1,27 @@
+Port      Name               Status       Vlan       Duplex  Speed Type
+Fa0/1     PC Reception - PP1 connected    10         a-full  a-100 10/100BaseTX
+Fa0/2     PC Reception 2 - P connected    10         a-full  a-100 10/100BaseTX
+Fa0/3     PC Office 1 - PP1- connected    10         a-full  a-100 10/100BaseTX
+Fa0/4     PC Office 2 - PP1- notconnect   10         a-full  a-100 10/100BaseTX
+Fa0/5     Phone+PC Office 3  connected    10         a-full  a-100 10/100BaseTX
+Fa0/6     Phone+PC Office 4  connected    10         a-full  a-100 10/100BaseTX
+Fa0/7     Phone+PC Office 5  connected    10         a-full  a-100 10/100BaseTX
+Fa0/8     Phone+PC Office 6  connected    10         a-full  a-100 10/100BaseTX
+Fa0/9     CAM Entrance - PP1 connected    20         a-full  a-100 10/100BaseTX
+Fa0/10    CAM Car park - PP1 connected    20         a-full  a-100 10/100BaseTX
+Fa0/11    CAM Rear door - PP connected    20         a-full  a-100 10/100BaseTX
+Fa0/12    AP Ground floor -  connected    trunk      a-full  a-100 10/100BaseTX
+Fa0/13    Printer Office - P connected    40         a-full  a-100 10/100BaseTX
+Fa0/14    Printer Reception  connected    40         a-full  a-100 10/100BaseTX
+Fa0/15    PC Meeting room -  notconnect   10         a-full  a-100 10/100BaseTX
+Fa0/16    PC Meeting room 2  connected    10         a-full  a-100 10/100BaseTX
+Fa0/17    UNUSED             disabled     999        a-full  a-100 10/100BaseTX
+Fa0/18    UNUSED             disabled     999        a-full  a-100 10/100BaseTX
+Fa0/19    UNUSED             disabled     999        a-full  a-100 10/100BaseTX
+Fa0/20    UNUSED             disabled     999        a-full  a-100 10/100BaseTX
+Fa0/21    UNUSED             disabled     999        a-full  a-100 10/100BaseTX
+Fa0/22    UNUSED             disabled     999        a-full  a-100 10/100BaseTX
+Fa0/23    UNUSED             disabled     999        a-full  a-100 10/100BaseTX
+Fa0/24    UNUSED             disabled     999        a-full  a-100 10/100BaseTX
+Gi0/1     UPLINK to CORE-SW0 connected    trunk      full    a-100010/100/1000BaseTX
+Gi0/2     UNUSED uplink      disabled     1          auto    auto  10/100/1000BaseTX

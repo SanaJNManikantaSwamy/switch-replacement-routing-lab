@@ -1,0 +1,10 @@
+Capability Codes: R - Router, T - Trans Bridge, B - Source Route Bridge
+                  S - Switch, H - Host, I - IGMP, r - Repeater, P - Phone
+
+Device ID        Local Intrfce     Holdtme    Capability  Platform  Port ID
+CORE-SW01        Gig 0/1           150             R S I  C9300-48P Gig 1/0/23
+SEP001122334405  Fas 0/5           160              H P   IP Phone  Port 1
+SEP001122334406  Fas 0/6           160              H P   IP Phone  Port 1
+SEP001122334407  Fas 0/7           160              H P   IP Phone  Port 1
+SEP001122334408  Fas 0/8           160              H P   IP Phone  Port 1
+AP-GF-01         Fas 0/12          120             T I    AIR-AP2802 Gig 0

@@ -1,0 +1,27 @@
+old_port,new_port_cisco,new_port_aruba,patch_panel,description,vlan,poe,old_status,cable_label,action
+Fa0/1,Gi1/0/1,1/1/1,PP1-01,PC Reception - PP1-01,10,,connected,ACC-SW03-Gi1/0/1 / PP1-01,Move patch lead from Fa0/1 to Gi1/0/1
+Fa0/2,Gi1/0/2,1/1/2,PP1-02,PC Reception 2 - PP1-02,10,,connected,ACC-SW03-Gi1/0/2 / PP1-02,Move patch lead from Fa0/2 to Gi1/0/2
+Fa0/3,Gi1/0/3,1/1/3,PP1-03,PC Office 1 - PP1-03,10,,connected,ACC-SW03-Gi1/0/3 / PP1-03,Move patch lead from Fa0/3 to Gi1/0/3
+Fa0/4,Gi1/0/4,1/1/4,PP1-04,PC Office 2 - PP1-04,10,,notconnect,ACC-SW03-Gi1/0/4 / PP1-04,Configured but nothing connected on old switch - patch only if a device is expected
+Fa0/5,Gi1/0/5,1/1/5,PP1-05,Phone+PC Office 3 - PP1-05,10 + voice 30,yes,connected,ACC-SW03-Gi1/0/5 / PP1-05,Move patch lead from Fa0/5 to Gi1/0/5; PoE device - remove any PoE injector (new switch supplies power)
+Fa0/6,Gi1/0/6,1/1/6,PP1-06,Phone+PC Office 4 - PP1-06,10 + voice 30,yes,connected,ACC-SW03-Gi1/0/6 / PP1-06,Move patch lead from Fa0/6 to Gi1/0/6; PoE device - remove any PoE injector (new switch supplies power)
+Fa0/7,Gi1/0/7,1/1/7,PP1-07,Phone+PC Office 5 - PP1-07,10 + voice 30,yes,connected,ACC-SW03-Gi1/0/7 / PP1-07,Move patch lead from Fa0/7 to Gi1/0/7; PoE device - remove any PoE injector (new switch supplies power)
+Fa0/8,Gi1/0/8,1/1/8,PP1-08,Phone+PC Office 6 - PP1-08,10 + voice 30,yes,connected,ACC-SW03-Gi1/0/8 / PP1-08,Move patch lead from Fa0/8 to Gi1/0/8; PoE device - remove any PoE injector (new switch supplies power)
+Fa0/9,Gi1/0/9,1/1/9,PP1-09,CAM Entrance - PP1-09,20,yes,connected,ACC-SW03-Gi1/0/9 / PP1-09,Move patch lead from Fa0/9 to Gi1/0/9; PoE device - remove any PoE injector (new switch supplies power)
+Fa0/10,Gi1/0/10,1/1/10,PP1-10,CAM Car park - PP1-10,20,yes,connected,ACC-SW03-Gi1/0/10 / PP1-10,Move patch lead from Fa0/10 to Gi1/0/10; PoE device - remove any PoE injector (new switch supplies power)
+Fa0/11,Gi1/0/11,1/1/11,PP1-11,CAM Rear door - PP1-11,20,yes,connected,ACC-SW03-Gi1/0/11 / PP1-11,Move patch lead from Fa0/11 to Gi1/0/11; PoE device - remove any PoE injector (new switch supplies power)
+Fa0/12,Gi1/0/12,1/1/12,PP1-12,AP Ground floor - PP1-12,"trunk native 99 allowed 10,30,99",yes,connected,ACC-SW03-Gi1/0/12 / PP1-12,Move patch lead from Fa0/12 to Gi1/0/12; PoE device - remove any PoE injector (new switch supplies power)
+Fa0/13,Gi1/0/13,1/1/13,PP1-13,Printer Office - PP1-13,40,,connected,ACC-SW03-Gi1/0/13 / PP1-13,Move patch lead from Fa0/13 to Gi1/0/13
+Fa0/14,Gi1/0/14,1/1/14,PP1-14,Printer Reception - PP1-14,40,,connected,ACC-SW03-Gi1/0/14 / PP1-14,Move patch lead from Fa0/14 to Gi1/0/14
+Fa0/15,Gi1/0/15,1/1/15,PP1-15,PC Meeting room - PP1-15,10,,notconnect,ACC-SW03-Gi1/0/15 / PP1-15,Configured but nothing connected on old switch - patch only if a device is expected
+Fa0/16,Gi1/0/16,1/1/16,PP1-16,PC Meeting room 2 - PP1-16,10,,connected,ACC-SW03-Gi1/0/16 / PP1-16,Move patch lead from Fa0/16 to Gi1/0/16
+Fa0/17,Gi1/0/17,1/1/17,,UNUSED,999,,disabled,,"No cable - port unused, left shut down"
+Fa0/18,Gi1/0/18,1/1/18,,UNUSED,999,,disabled,,"No cable - port unused, left shut down"
+Fa0/19,Gi1/0/19,1/1/19,,UNUSED,999,,disabled,,"No cable - port unused, left shut down"
+Fa0/20,Gi1/0/20,1/1/20,,UNUSED,999,,disabled,,"No cable - port unused, left shut down"
+Fa0/21,Gi1/0/21,1/1/21,,UNUSED,999,,disabled,,"No cable - port unused, left shut down"
+Fa0/22,Gi1/0/22,1/1/22,,UNUSED,999,,disabled,,"No cable - port unused, left shut down"
+Fa0/23,Gi1/0/23,1/1/23,,UNUSED,999,,disabled,,"No cable - port unused, left shut down"
+Fa0/24,Gi1/0/24,1/1/24,,UNUSED,999,,disabled,,"No cable - port unused, left shut down"
+Gi0/1,Te1/1/1,1/1/25,FP1-01,UPLINK to CORE-SW01 Gi1/0/23 - FIBRE FP1-01,"trunk native 999 allowed 10,20,30,40,99",,connected,ACC-SW03-Te1/1/1 / FP1-01,Move patch lead from Gi0/1 to Te1/1/1
+Gi0/2,Te1/1/2,1/1/26,,UNUSED uplink,1,,disabled,,"No cable - port unused, left shut down"

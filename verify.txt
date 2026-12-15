@@ -1,0 +1,27 @@
+Converged after 0.1 s
+OSPF adjacencies
+  PASS  R1 has 2 FULL neighbours  (10.255.0.2, 10.255.0.3)
+  PASS  R2 has 2 FULL neighbours  (10.255.0.1, 10.255.0.3)
+  PASS  R3 has 2 FULL neighbours  (10.255.0.1, 10.255.0.2)
+Routing tables
+  PASS  R1 has a route to 10.1.0.0/24  (ospf)
+  PASS  R1 has a route to 10.2.0.0/24  (ospf)
+  PASS  R1 has a route to 10.3.0.0/24  (ospf)
+  PASS  R1 has a route to 0.0.0.0/0  (static)
+  PASS  R2 has a route to 10.1.0.0/24  (ospf)
+  PASS  R2 has a route to 10.2.0.0/24  (ospf)
+  PASS  R2 has a route to 10.3.0.0/24  (ospf)
+  PASS  R2 has a route to 0.0.0.0/0  (ospf)
+  PASS  R3 has a route to 10.1.0.0/24  (ospf)
+  PASS  R3 has a route to 10.2.0.0/24  (ospf)
+  PASS  R3 has a route to 10.3.0.0/24  (ospf)
+  PASS  R3 has a route to 0.0.0.0/0  (ospf)
+End-to-end reachability
+  PASS  pc1 -> pc2 (10.2.0.10)
+  PASS  pc1 -> pc3 (10.3.0.10)
+  PASS  pc1 -> internet (198.51.100.1)
+  PASS  pc2 -> pc3 (10.3.0.10)
+  PASS  pc2 -> internet (198.51.100.1)
+  PASS  pc3 -> internet (198.51.100.1)
+Path check (primary links preferred over the backup R2-R3 link)
+  PASS  Galway -> Limerick goes via HQ (R1)  (10.2.0.1 > 172.16.12.1 > 172.16.13.2 > 10.3.0.10)

@@ -1,0 +1,13 @@
+# Old -> new interface naming for the replacement.
+# Each rule: regex on the old name (one capture = port number) and the new name for each vendor.
+old_model: "Cisco Catalyst 2960-24TC-L"
+new_model_cisco: "Cisco Catalyst 9200-24P"
+new_model_aruba: "HPE Aruba CX 6100 24G"
+new_model_procurve: "HPE Aruba 2930F-24G (ArubaOS-Switch, ex-ProCurve)"
+
+interfaces:
+  # 24 access ports keep the same port number so the patching map stays simple
+  - { old: 'FastEthernet0/(\d+)',   cisco: 'GigabitEthernet1/0/{n}',     aruba: '1/1/{n}' }
+  # copper GE uplinks move to the new switch's 10G SFP+ uplink ports
+  # (Aruba 6100 / 2930F 24G: SFP+ uplinks are ports 25-28, so add 24 to the port number)
+  - { old: 'GigabitEthernet0/(\d+)', cisco: 'TenGigabitEthernet1/1/{n}', aruba: '1/1/{n}', aruba_offset: 24 }

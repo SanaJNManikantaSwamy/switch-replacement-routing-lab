@@ -1,0 +1,17 @@
+WAN failover drill: Galway (pc2) to HQ (pc1); primary link R1-R2, backup via R3
+
+=== Scenario 1: link down (port / fibre failure, carrier lost) ===
+  before: 10.2.0.1 > 172.16.12.1 > 10.1.0.10   [ospf metric 20 via 172.16.12.1 r2-r1]
+  FAULT -> Galway-HQ traffic restored after 0.4 s
+  during: 10.2.0.1 > 172.16.23.2 > 172.16.13.1 > 10.1.0.10   [ospf metric 70 via 172.16.23.2 r2-r3]
+  after restore: 10.2.0.1 > 172.16.12.1 > 10.1.0.10
+  -> both routers see the interface go down, so OSPF reroutes at once
+
+=== Scenario 2: silent failure (link stays up, provider drops all traffic) ===
+  before: 10.2.0.1 > 172.16.12.1 > 10.1.0.10   [ospf metric 20 via 172.16.12.1 r2-r1]
+  FAULT -> Galway-HQ traffic restored after 3.7 s
+  during: 10.2.0.1 > 172.16.23.2 > 172.16.13.1 > 10.1.0.10   [ospf metric 70 via 172.16.23.2 r2-r3]
+  after restore: 10.2.0.1 > 172.16.12.1 > 10.1.0.10
+  -> the port stays up, so OSPF only reacts when hellos stop: dead interval (4 s here, 40 s by default)
+
+RESULT: failover and fail-back OK in both scenarios (link down 0.4 s, silent failure 3.7 s)

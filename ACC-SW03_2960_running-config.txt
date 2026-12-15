@@ -1,0 +1,249 @@
+!
+! ACC-SW03 - Catalyst 2960-24TC-L, Ground floor comms room - END OF LIFE, being replaced
+version 15.0
+service timestamps log datetime msec
+service password-encryption
+hostname ACC-SW03
+!
+enable secret 5 $1$lab$REDACTEDREDACTEDREDACT
+!
+username netadmin privilege 15 secret 5 $1$lab$REDACTEDREDACTEDREDACT
+ip domain-name site.lab.local
+ip ssh version 2
+!
+mls qos
+!
+spanning-tree mode rapid-pvst
+spanning-tree extend system-id
+!
+vlan 10
+ name USERS
+vlan 20
+ name CCTV
+vlan 30
+ name VOICE
+vlan 40
+ name PRINTERS
+vlan 99
+ name MGMT
+vlan 999
+ name BLACKHOLE
+!
+interface FastEthernet0/1
+ description PC Reception - PP1-01
+ switchport access vlan 10
+ switchport mode access
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+!
+interface FastEthernet0/2
+ description PC Reception 2 - PP1-02
+ switchport access vlan 10
+ switchport mode access
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+!
+interface FastEthernet0/3
+ description PC Office 1 - PP1-03
+ switchport access vlan 10
+ switchport mode access
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+!
+interface FastEthernet0/4
+ description PC Office 2 - PP1-04
+ switchport access vlan 10
+ switchport mode access
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+!
+interface FastEthernet0/5
+ description Phone+PC Office 3 - PP1-05
+ switchport access vlan 10
+ switchport mode access
+ switchport voice vlan 30
+ mls qos trust device cisco-phone
+ mls qos trust cos
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+ srr-queue bandwidth share 1 30 35 5
+ priority-queue out
+!
+interface FastEthernet0/6
+ description Phone+PC Office 4 - PP1-06
+ switchport access vlan 10
+ switchport mode access
+ switchport voice vlan 30
+ mls qos trust device cisco-phone
+ mls qos trust cos
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+ srr-queue bandwidth share 1 30 35 5
+ priority-queue out
+!
+interface FastEthernet0/7
+ description Phone+PC Office 5 - PP1-07
+ switchport access vlan 10
+ switchport mode access
+ switchport voice vlan 30
+ mls qos trust device cisco-phone
+ mls qos trust cos
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+ srr-queue bandwidth share 1 30 35 5
+ priority-queue out
+!
+interface FastEthernet0/8
+ description Phone+PC Office 6 - PP1-08
+ switchport access vlan 10
+ switchport mode access
+ switchport voice vlan 30
+ mls qos trust device cisco-phone
+ mls qos trust cos
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+ srr-queue bandwidth share 1 30 35 5
+ priority-queue out
+!
+interface FastEthernet0/9
+ description CAM Entrance - PP1-09
+ switchport access vlan 20
+ switchport mode access
+ switchport port-security
+ switchport port-security mac-address sticky
+ switchport port-security violation restrict
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+!
+interface FastEthernet0/10
+ description CAM Car park - PP1-10
+ switchport access vlan 20
+ switchport mode access
+ switchport port-security
+ switchport port-security mac-address sticky
+ switchport port-security violation restrict
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+!
+interface FastEthernet0/11
+ description CAM Rear door - PP1-11
+ switchport access vlan 20
+ switchport mode access
+ switchport port-security
+ switchport port-security mac-address sticky
+ switchport port-security violation restrict
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+!
+interface FastEthernet0/12
+ description AP Ground floor - PP1-12
+ switchport trunk native vlan 99
+ switchport trunk allowed vlan 10,30,99
+ switchport mode trunk
+!
+interface FastEthernet0/13
+ description Printer Office - PP1-13
+ switchport access vlan 40
+ switchport mode access
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+!
+interface FastEthernet0/14
+ description Printer Reception - PP1-14
+ switchport access vlan 40
+ switchport mode access
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+!
+interface FastEthernet0/15
+ description PC Meeting room - PP1-15
+ switchport access vlan 10
+ switchport mode access
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+!
+interface FastEthernet0/16
+ description PC Meeting room 2 - PP1-16
+ switchport access vlan 10
+ switchport mode access
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+!
+interface FastEthernet0/17
+ description UNUSED
+ switchport access vlan 999
+ switchport mode access
+ shutdown
+!
+interface FastEthernet0/18
+ description UNUSED
+ switchport access vlan 999
+ switchport mode access
+ shutdown
+!
+interface FastEthernet0/19
+ description UNUSED
+ switchport access vlan 999
+ switchport mode access
+ shutdown
+!
+interface FastEthernet0/20
+ description UNUSED
+ switchport access vlan 999
+ switchport mode access
+ shutdown
+!
+interface FastEthernet0/21
+ description UNUSED
+ switchport access vlan 999
+ switchport mode access
+ shutdown
+!
+interface FastEthernet0/22
+ description UNUSED
+ switchport access vlan 999
+ switchport mode access
+ shutdown
+!
+interface FastEthernet0/23
+ description UNUSED
+ switchport access vlan 999
+ switchport mode access
+ shutdown
+!
+interface FastEthernet0/24
+ description UNUSED
+ switchport access vlan 999
+ switchport mode access
+ shutdown
+!
+interface GigabitEthernet0/1
+ description UPLINK to CORE-SW01 Gi1/0/23 - FIBRE FP1-01
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 10,20,30,40,99
+ switchport mode trunk
+ mls qos trust dscp
+!
+interface GigabitEthernet0/2
+ description UNUSED uplink
+ shutdown
+!
+interface Vlan1
+ no ip address
+ shutdown
+!
+interface Vlan99
+ ip address 10.99.0.13 255.255.255.0
+!
+ip default-gateway 10.99.0.1
+ntp server 10.99.0.5
+logging host 10.99.0.6
+snmp-server community Publ1c RO
+line vty 0 4
+ transport input ssh
+ login local
+line vty 5 15
+ transport input ssh
+ login local
+!
+end
